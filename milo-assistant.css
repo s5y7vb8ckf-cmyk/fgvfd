@@ -1,0 +1,90 @@
+/* MILO | Premium cashier assistant — interface-only upgrade */
+#miloAssistantRoot{display:none;position:fixed;bottom:24px;right:24px;z-index:10040;font-family:inherit,system-ui,Tahoma,Arial,sans-serif;direction:rtl;color:#15393a}
+#miloAssistantRoot.milo-assistant-logged-in{display:block}
+#miloAssistantFab{width:60px;height:60px;display:grid;place-items:center;padding:0;border:1px solid rgba(255,255,255,.26);border-radius:50%;background:linear-gradient(145deg,#00b5b2,#007d80);color:#fff;cursor:pointer;box-shadow:0 9px 26px rgba(0,79,83,.30),inset 0 1px rgba(255,255,255,.26);transition:transform .2s,box-shadow .2s}
+#miloAssistantFab:hover{transform:translateY(-3px);box-shadow:0 14px 30px rgba(0,79,83,.36)}#miloAssistantFab:focus-visible,.milo-assistant-panel button:focus-visible,.milo-assistant-form input:focus-visible{outline:3px solid #4ad7cd;outline-offset:2px}
+#miloAssistantFab svg{display:block;width:29px;height:29px}.milo-assistant-fab-label{display:none!important}
+.milo-assistant-panel{position:absolute;bottom:77px;right:0;width:min(420px,calc(100vw - 26px));height:min(630px,calc(100dvh - 118px));display:flex;flex-direction:column;background:#fff;border:1px solid #dce9e6;border-radius:23px;box-shadow:0 18px 58px rgba(2,28,35,.20),0 3px 13px rgba(2,28,35,.07);overflow:hidden;color:#183636;isolation:isolate;animation:miloChatOpen .2s ease-out both}
+.milo-assistant-panel[hidden]{display:none!important}@keyframes miloChatOpen{from{opacity:0;transform:translateY(10px) scale(.985)}to{opacity:1;transform:translateY(0) scale(1)}}
+.milo-assistant-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-shrink:0;min-height:82px;padding:17px 19px;background:linear-gradient(115deg,#062e32,#07484b 80%,#096466);color:#fff}
+.milo-assistant-brand{display:flex;align-items:center;gap:12px;min-width:0}.milo-assistant-brand-icon{display:grid;place-items:center;width:44px;height:44px;flex:none;border-radius:15px;background:rgba(58,226,209,.17);border:1px solid rgba(138,245,230,.20);color:#b6ffef}
+.milo-assistant-brand-text{display:flex;flex-direction:column;gap:4px}.milo-assistant-head strong{font-size:17px;font-weight:800;letter-spacing:-.25px}.milo-assistant-head small{display:flex;align-items:center;gap:6px;font-size:11px;color:#c9e8e4;font-weight:500}.milo-assistant-status-dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:#38e5b3;box-shadow:0 0 0 3px rgba(56,229,179,.15)}
+#miloAssistantClose{display:grid;place-items:center;flex:none;width:34px;height:34px;border:1px solid rgba(255,255,255,.13);border-radius:11px;background:rgba(255,255,255,.09);color:#fff;cursor:pointer;transition:background .2s}#miloAssistantClose:hover{background:rgba(255,255,255,.2)}
+.milo-assistant-section-label{display:flex;align-items:center;justify-content:space-between;padding:10px 19px;font-size:11px;font-weight:700;color:#517978;background:#f8fbfa;border-bottom:1px solid #e6efed}.milo-assistant-section-label span:last-child{letter-spacing:2px;color:#8aa4a0;font-size:10px}
+.milo-assistant-messages{flex:1;min-height:0;overflow:auto;padding:20px 16px;background:radial-gradient(circle at 12% 9%,rgba(0,173,165,.045),transparent 40%),#f5f8f7;display:flex;flex-direction:column;gap:13px;scroll-behavior:smooth;overscroll-behavior:contain}
+.milo-assistant-bubble{position:relative;max-width:88%;border-radius:17px;padding:12px 15px;line-height:1.9;font-size:13px;white-space:pre-wrap;word-wrap:break-word;overflow-wrap:anywhere;box-shadow:0 2px 9px rgba(11,48,44,.035)}
+.milo-assistant-bubble.assistant{align-self:flex-start;background:#fff;border:1px solid #e0eae7;border-top-right-radius:5px;color:#234140}
+.milo-assistant-bubble.user{align-self:flex-end;background:linear-gradient(135deg,#078b89,#076968);border:1px solid #087b78;border-top-left-radius:5px;color:#fff}
+.milo-assistant-quick{display:flex;gap:8px;overflow-x:auto;flex-shrink:0;padding:12px 14px 9px;border-top:1px solid #e7eeeb;background:#fff;scrollbar-width:thin;scrollbar-color:#d0e4df transparent}
+.milo-assistant-quick button{flex-shrink:0;white-space:nowrap;border:1px solid #dbe9e5;border-radius:999px;padding:8px 12px;background:#f5faf8;color:#286260;cursor:pointer;font:inherit;font-weight:600;font-size:11px;transition:background .16s,border-color .16s}
+.milo-assistant-quick button:hover{background:#eaf6f3;border-color:#b6d7d0}#miloAssistantSupportTab{background:#e2f4f0;color:#075f5c;border-color:#b5dfd6;font-weight:800}
+.milo-assistant-form{display:flex;flex-shrink:0;align-items:center;gap:8px;padding:8px 13px 14px;background:#fff;margin:0}.milo-assistant-form input{flex:1;min-width:0;height:46px;border:1px solid #dce8e5;border-radius:13px;padding:0 14px;background:#f8faf9;color:#193f3b;font:inherit;font-size:12.5px;outline:none;transition:border-color .2s,background .2s}.milo-assistant-form input::placeholder{color:#879d99}.milo-assistant-form input:focus{border-color:#00a6a1;background:#fff}
+.milo-assistant-form button{display:flex;align-items:center;justify-content:center;gap:6px;min-width:82px;height:46px;padding:0 13px;border:0;border-radius:13px;background:linear-gradient(140deg,#00aaa4,#007e7a);color:#fff;cursor:pointer;font:inherit;font-size:12px;font-weight:800;box-shadow:0 4px 12px rgba(0,142,136,.17)}.milo-assistant-form button:hover{filter:brightness(1.05)}.milo-assistant-form button:disabled{opacity:.55;cursor:not-allowed}.milo-assistant-form button svg{transform:scaleX(-1)}
+@media(max-width:600px){#miloAssistantRoot{bottom:13px;right:12px}#miloAssistantFab{width:55px;height:55px}.milo-assistant-panel{bottom:67px;width:calc(100vw - 24px);height:min(630px,calc(100dvh - 100px));border-radius:19px}.milo-assistant-head{min-height:75px;padding:13px 15px}.milo-assistant-messages{padding:15px 12px}.milo-assistant-form{padding:8px 10px 12px}.milo-assistant-form button{min-width:72px}}
+@media(max-height:480px){.milo-assistant-panel{height:calc(100dvh - 88px);bottom:68px}.milo-assistant-head{min-height:58px;padding:8px 15px}.milo-assistant-section-label{display:none}}
+@media(prefers-reduced-motion:reduce){.milo-assistant-panel{animation:none}#miloAssistantFab{transition:none}.milo-assistant-messages{scroll-behavior:auto}}
+@media print{#miloAssistantRoot{display:none!important}}
+
+/* MILO Premium Conversation V4 — refined composition matching reference */
+#miloAssistantRoot{--milo-chat-dark:#063b3e;--milo-chat-teal:#009e9c}
+.milo-assistant-panel{width:min(505px,calc(100vw - 26px));height:min(680px,calc(100dvh - 110px));border-radius:25px;box-shadow:0 28px 80px rgba(0,34,38,.24)}
+.milo-assistant-head{min-height:72px;padding:15px 20px;background:#fff;color:#123a3a;border-bottom:1px solid #edf1f0}
+.milo-assistant-head strong{color:#10393a}.milo-assistant-head small{color:#6c8580}.milo-assistant-brand-icon{background:#e8f6f3;color:#008b87;border-color:#d5ede8}
+#miloAssistantClose{background:#f4f7f6;color:#315754;border-color:#e7eeec}
+#miloAssistantClose:hover{background:#e8f4f1}.milo-assistant-section-label{background:#fff;border-bottom:1px solid #eef3f1}
+.milo-assistant-messages{background:#f8faf9;padding:24px 20px;gap:16px}
+.milo-assistant-bubble{max-width:87%;border-radius:21px;padding:12px 17px;font-size:13px;line-height:1.8;box-shadow:none}
+.milo-assistant-bubble.user{align-self:flex-end;background:#009f9c;border-color:#009f9c;color:#fff;border-top-left-radius:21px;border-top-right-radius:6px}
+.milo-assistant-bubble.assistant{align-self:flex-start;background:#e9eeed;border:0;color:#263c3a;border-radius:21px;border-top-left-radius:7px}
+.milo-assistant-quick{padding:9px 17px;gap:7px;border-top:0;background:#fff}
+.milo-assistant-form{display:block;padding:8px 13px 14px;background:#fff}
+.milo-chat-compose{border:1px solid #dce5e3;border-radius:22px;background:#fbfcfc;padding:12px 13px 9px;box-shadow:0 2px 10px rgba(0,40,38,.025)}
+.milo-assistant-form textarea{display:block;box-sizing:border-box;width:100%;height:58px;min-height:44px;max-height:130px;resize:vertical;padding:3px 5px;border:0;outline:none;background:transparent;font:inherit;font-size:13px;line-height:1.8;color:#24413e}
+.milo-assistant-form textarea::placeholder{color:#94a5a1}.milo-assistant-form textarea:focus{outline:0}
+.milo-chat-compose-actions{display:flex;justify-content:space-between;align-items:center;direction:rtl;gap:8px}
+.milo-chat-attach{height:36px;width:36px;display:grid;place-items:center;cursor:pointer;color:#55736e;border-radius:12px;transition:background .15s}
+.milo-chat-attach:hover{background:#e7f2ef}.milo-chat-attach[hidden]{display:none!important}
+.milo-assistant-form .milo-chat-compose-actions button[type=submit]{width:38px;min-width:38px;height:38px;padding:0;border-radius:50%;background:#009f9c;box-shadow:none}
+.milo-assistant-form .milo-chat-compose-actions button[type=submit] span{display:none}
+.milo-chat-file-preview{display:flex;align-items:center;gap:8px;margin:0 0 9px;padding:8px 10px;background:#eaf5f2;color:#235850;border-radius:11px;font-size:11px;overflow:hidden}
+.milo-chat-file-preview[hidden]{display:none}.milo-chat-file-preview span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:1}
+.milo-chat-file-preview button{border:0;background:transparent;color:#245952;font-size:22px;cursor:pointer;padding:0 5px}
+@media(max-width:600px){.milo-assistant-panel{width:calc(100vw - 24px);height:min(660px,calc(100dvh - 95px))}.milo-assistant-messages{padding:16px 12px}}
+
+/* MILO support: conversation navigation & resolution */
+.milo-chat-nav{display:flex;gap:8px;padding:10px 15px;background:#fff;border-bottom:1px solid #edf2f0}
+.milo-chat-nav[hidden],.milo-chat-history[hidden],.milo-chat-rating[hidden]{display:none!important}
+.milo-chat-nav button,.milo-chat-rating button{font:inherit;border:1px solid #cde3df;color:#116e6b;background:#f0f9f6;border-radius:11px;padding:8px 12px;cursor:pointer;font-size:12px;font-weight:700}
+.milo-chat-nav button:first-child{background:#008f8c;color:#fff;border-color:#008f8c}
+.milo-chat-history{overflow:auto;max-height:240px;padding:12px 14px;background:#fff;border-bottom:1px solid #e5eeeb}
+.milo-chat-history-item{display:flex;flex-direction:column;gap:5px;width:100%;text-align:right;background:#f7faf9;border:1px solid #e4ece9;border-radius:12px;padding:11px;margin-bottom:8px;cursor:pointer;color:#163b39;font:inherit}
+.milo-chat-history-item small{font-size:11px;color:#6d8c87}
+.milo-chat-rating{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:12px 16px;background:#edf8f5;font-size:12px;color:#235b55}
+.milo-chat-rating span{flex-basis:100%;font-weight:800}
+.milo-chat-rating button:hover,.milo-chat-history-item:hover{border-color:#009e9c}
+
+/* MILO Help Center — integrated knowledge base */
+.milo-help-tabs{display:grid;grid-template-columns:1fr 1fr;gap:5px;padding:9px 15px;background:#fff;border-bottom:1px solid #e6eeeb;flex-shrink:0}
+.milo-help-tabs button{font:inherit;font-size:12px;font-weight:800;padding:10px 8px;border:0;border-radius:11px;background:transparent;color:#63817b;cursor:pointer}
+.milo-help-tabs button[aria-selected="true"]{background:#e5f5f0;color:#006c68}
+.milo-help-tabs button:hover{color:#006c68}
+.milo-help-center{display:flex;flex:1;min-height:0;flex-direction:column;overflow-y:auto;background:#f7faf9;overscroll-behavior:contain}
+.milo-help-center[hidden]{display:none!important}
+.milo-help-hero{padding:24px 20px 20px;background:linear-gradient(125deg,#063c3f,#079b98);color:#fff;flex-shrink:0}
+.milo-help-eyebrow{font-size:11px;font-weight:700;color:#c6f5ef}.milo-help-hero h2{margin:9px 0 5px;font-size:19px;line-height:1.5;color:#fff}.milo-help-hero p{margin:0 0 16px;font-size:12px;color:#e0f9f5}
+.milo-help-search-wrap{display:flex;align-items:center;gap:9px;border:1px solid #dce9e6;border-radius:13px;background:#fff;color:#62827e;padding:0 12px;box-shadow:0 5px 13px rgba(0,22,22,.08)}
+.milo-help-search-icon{font-size:24px;line-height:1.8}.milo-help-search-wrap input{flex:1;min-width:0;border:0;outline:0;background:transparent;color:#183e3b;padding:12px 0;font:inherit;font-size:12px}
+.milo-help-categories{display:flex;gap:7px;overflow-x:auto;flex-shrink:0;padding:15px 15px 10px;scrollbar-width:thin}
+.milo-help-category{border:1px solid #d4e4df;border-radius:25px;background:#fff;padding:8px 12px;white-space:nowrap;font:inherit;font-size:11px;font-weight:700;color:#476b65;cursor:pointer}
+.milo-help-category.selected{background:#007d79;border-color:#007d79;color:#fff}
+.milo-help-results{padding:4px 16px 14px;display:flex;flex-direction:column;gap:9px}
+.milo-help-results-title{font-size:12px;font-weight:800;color:#264a46;margin:4px 0 3px}
+.milo-help-article{background:#fff;border:1px solid #e0eae6;border-radius:13px;overflow:hidden}
+.milo-help-article summary{list-style:none;cursor:pointer;padding:13px 14px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.milo-help-article summary::-webkit-details-marker{display:none}.milo-help-article-text{display:flex;flex-direction:column;gap:5px;min-width:0}.milo-help-article strong{font-size:12px;color:#183d3a}.milo-help-article small{font-size:11px;color:#718a85;line-height:1.6}
+.milo-help-chevron{font-size:20px;color:#008f8b;transition:transform .15s}.milo-help-article[open] .milo-help-chevron{transform:rotate(180deg)}.milo-help-article p{border-top:1px solid #edf3f0;padding:13px 14px;margin:0;font-size:12px;line-height:2;color:#35544f}
+.milo-help-empty{padding:22px 13px;text-align:center;color:#607c76;font-size:12px}
+.milo-help-footer{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:4px 16px 18px;padding:13px;border:1px solid #d8eae4;border-radius:13px;background:#edf7f3;font-size:11px;color:#31544e}
+.milo-help-footer button{border:0;border-radius:9px;background:#008f8b;color:#fff;font:inherit;font-weight:800;font-size:11px;padding:10px;cursor:pointer}
+.milo-assistant-panel [hidden]{display:none!important}
+@media(max-width:600px){.milo-help-hero{padding:18px 15px}.milo-help-hero h2{font-size:17px}}
