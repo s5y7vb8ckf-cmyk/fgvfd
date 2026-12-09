@@ -1265,6 +1265,50 @@ body{font-family:'Cairo',Tahoma,Arial,sans-serif!important}
 #receipt.print-receipt:not(.milo-special-ticket)[data-paper="58"] .receipt-items.milo-classic-items td{font-size:9px!important;}
 #receipt.print-receipt:not(.milo-special-ticket)[data-paper="58"] .milo-order-barcode svg{height:11mm!important;}
 
+/* Compact thermal receipt: keep the order reference readable without wasting roll space. */
+#receipt.print-receipt:not(.milo-special-ticket) .milo-order-number{
+  display:flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  gap:2mm!important;
+  border:0!important;
+  border-top:1px dashed #777!important;
+  border-bottom:1px dashed #777!important;
+  margin:1mm 0!important;
+  padding:.7mm 0!important;
+}
+#receipt.print-receipt:not(.milo-special-ticket) .milo-order-number span{
+  display:inline!important;
+  margin:0!important;
+  font-size:9px!important;
+}
+#receipt.print-receipt:not(.milo-special-ticket) .milo-order-number strong{
+  display:inline!important;
+  font-size:14px!important;
+  line-height:1!important;
+}
+#receipt.print-receipt:not(.milo-special-ticket) .receipt-items.milo-classic-items th:first-child{width:44%!important;}
+#receipt.print-receipt:not(.milo-special-ticket) .receipt-items.milo-classic-items th:nth-child(2){width:12%!important;}
+#receipt.print-receipt:not(.milo-special-ticket) .receipt-items.milo-classic-items th:nth-child(3){width:20%!important;}
+#receipt.print-receipt:not(.milo-special-ticket) .receipt-items.milo-classic-items th:nth-child(4){width:24%!important;}
+#receipt.print-receipt:not(.milo-special-ticket) .milo-th-dual{
+  display:block!important;
+  text-align:center!important;
+  white-space:nowrap!important;
+}
+#receipt.print-receipt:not(.milo-special-ticket) .milo-th-dual .en{display:none!important;}
+#receipt.print-receipt:not(.milo-special-ticket) .milo-th-dual .ar{
+  display:inline!important;
+  font-size:9px!important;
+  line-height:1.2!important;
+  overflow-wrap:normal!important;
+  word-break:keep-all!important;
+}
+#receipt.print-receipt:not(.milo-special-ticket)[data-paper="58"] .milo-order-number strong{font-size:13px!important;}
+#receipt.print-receipt:not(.milo-special-ticket)[data-paper="58"] .receipt-items.milo-classic-items th:first-child{width:56%!important;}
+#receipt.print-receipt:not(.milo-special-ticket)[data-paper="58"] .receipt-items.milo-classic-items th:nth-child(2){width:14%!important;}
+#receipt.print-receipt:not(.milo-special-ticket)[data-paper="58"] .receipt-items.milo-classic-items th:nth-child(4){width:30%!important;}
+
 /* Compact collapsible order detail section - gives basket products more vertical space. */
 .sale-cart .milo-cart-details {flex:0 0 auto;min-height:0;border:1px solid #dfe8ed;border-radius:10px;background:#fff;overflow:hidden;}
 .sale-cart .milo-cart-details-toggle{width:100%;display:flex;align-items:center;justify-content:space-between;gap:9px;min-height:38px;padding:7px 11px;background:#f6f9fb;border:0;color:#202124;cursor:pointer;text-align:right;font-family:inherit;font-size:11px;}
@@ -1436,3 +1480,45 @@ body{font-family:'Cairo',Tahoma,Arial,sans-serif!important}
  #receipt.milo-day-close-ticket .milo-shift-group-title{background:#f0f0f0!important;color:#111!important}
  #receipt.milo-day-close-ticket .milo-shift-row,#receipt.milo-day-close-ticket .milo-close-highlight,#receipt.milo-day-close-ticket .milo-close-balance{break-inside:avoid!important;page-break-inside:avoid!important}
 }
+
+/* Final thermal-sale receipt pass: compact metadata and keep column labels on one line. */
+#receipt.print-receipt:not(.milo-special-ticket) .receipt-inner{font-size:9px!important;line-height:1.22!important}
+#receipt.print-receipt:not(.milo-special-ticket) .receipt-head{padding:0 0 .6mm!important;margin:0!important}
+#receipt.print-receipt:not(.milo-special-ticket) .receipt-head h2{font-size:14px!important;line-height:1.2!important;margin:.3mm 0!important}
+#receipt.print-receipt:not(.milo-special-ticket) .receipt-badge{font-size:9px!important;margin:.4mm 0!important}
+#receipt.print-receipt:not(.milo-special-ticket) .receipt-box.milo-classic-meta{margin:0 0 .8mm!important}
+#receipt.print-receipt:not(.milo-special-ticket) .receipt-grid.milo-classic-grid{gap:.3mm!important}
+#receipt.print-receipt:not(.milo-special-ticket) .receipt-grid.milo-classic-grid>div{font-size:8px!important;line-height:1.15!important;gap:1mm!important}
+#receipt.print-receipt:not(.milo-special-ticket) .receipt-grid.milo-classic-grid .en{display:none!important}
+#receipt.print-receipt:not(.milo-special-ticket) .receipt-grid.milo-classic-grid .ar{font-size:8px!important;white-space:nowrap!important}
+#receipt.print-receipt:not(.milo-special-ticket) .receipt-grid.milo-classic-grid b{font-size:8px!important;max-width:72%!important;overflow-wrap:anywhere!important}
+#receipt.print-receipt:not(.milo-special-ticket) .milo-meta-address,
+#receipt.print-receipt:not(.milo-special-ticket) .milo-meta-phone,
+#receipt.print-receipt:not(.milo-special-ticket) .milo-meta-employee{display:none!important}
+#receipt.print-receipt:not(.milo-special-ticket) .milo-order-number{display:none!important}
+#receipt.print-receipt:not(.milo-special-ticket) .receipt-items.milo-classic-items{margin-top:.7mm!important}
+#receipt.print-receipt:not(.milo-special-ticket) .receipt-items.milo-classic-items th,
+#receipt.print-receipt:not(.milo-special-ticket) .receipt-items.milo-classic-items td{padding:.65mm .45mm!important;font-size:8px!important;line-height:1.15!important}
+#receipt.print-receipt:not(.milo-special-ticket) .milo-th-dual{display:block!important;text-align:center!important;white-space:nowrap!important}
+#receipt.print-receipt:not(.milo-special-ticket) .milo-th-dual .en{display:none!important}
+#receipt.print-receipt:not(.milo-special-ticket) .milo-th-dual .ar{display:inline!important;font-size:8px!important;word-break:keep-all!important;overflow-wrap:normal!important}
+#receipt.print-receipt:not(.milo-special-ticket) .receipt-summary.milo-classic-summary{margin-top:.5mm!important}
+#receipt.print-receipt:not(.milo-special-ticket) .receipt-summary.milo-classic-summary .rline{margin:.35mm 0!important;font-size:8px!important;line-height:1.15!important}
+#receipt.print-receipt:not(.milo-special-ticket) .receipt-summary.milo-classic-summary .receipt-strong{margin-top:.6mm!important;padding-top:.6mm!important;font-size:11px!important}
+#receipt.print-receipt:not(.milo-special-ticket) .receipt-summary.milo-classic-summary .receipt-strong span,
+#receipt.print-receipt:not(.milo-special-ticket) .receipt-summary.milo-classic-summary .receipt-strong b{font-size:11px!important}
+#receipt.print-receipt:not(.milo-special-ticket) .receipt-tax-note{font-size:7px!important;margin:.2mm 0!important}
+#receipt.print-receipt:not(.milo-special-ticket) .receipt-footer{margin-top:.6mm!important;padding-top:.3mm!important;font-size:8px!important;line-height:1.2!important}
+#receipt.print-receipt:not(.milo-special-ticket) .qr-area{margin:.8mm auto .2mm!important}
+#receipt.print-receipt:not(.milo-special-ticket) .qr-area svg{width:22mm!important;height:22mm!important}
+#receipt.print-receipt:not(.milo-special-ticket) .qr-caption{font-size:7px!important;margin:0!important}
+#receipt.print-receipt:not(.milo-special-ticket) .milo-order-barcode{margin:.5mm auto 0!important}
+#receipt.print-receipt:not(.milo-special-ticket) .milo-barcode-caption{display:none!important}
+#receipt.print-receipt:not(.milo-special-ticket) .milo-order-barcode svg{height:7mm!important}
+#receipt.print-receipt:not(.milo-special-ticket) .milo-order-barcode-number{font-size:8px!important;line-height:1!important;margin-top:0!important}
+#receipt.print-receipt:not(.milo-special-ticket)[data-paper="58"] .milo-meta-customer{display:none!important}
+#receipt.print-receipt:not(.milo-special-ticket)[data-paper="58"] .receipt-items.milo-classic-items th:first-child{width:56%!important}
+#receipt.print-receipt:not(.milo-special-ticket)[data-paper="58"] .receipt-items.milo-classic-items th:nth-child(2){width:14%!important}
+#receipt.print-receipt:not(.milo-special-ticket)[data-paper="58"] .receipt-items.milo-classic-items th:nth-child(3),
+#receipt.print-receipt:not(.milo-special-ticket)[data-paper="58"] .receipt-items.milo-classic-items td:nth-child(3){display:none!important}
+#receipt.print-receipt:not(.milo-special-ticket)[data-paper="58"] .receipt-items.milo-classic-items th:nth-child(4){width:30%!important}

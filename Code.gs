@@ -2,7 +2,7 @@
 const SHEETS = { accounts:'Accounts', products:'Products', reports:'Reports', shifts:'Shifts', customers:'Customers', suppliers:'Suppliers', storeSettings:'StoreSettings', expenses:'Expenses', promotions:'Promotions', employees:'Employees', returns:'Returns', purchases:'Purchases', purchaseItems:'PurchaseItems', vouchers:'Vouchers', deviceActivity:'DeviceActivity', deviceStatus:'DeviceStatus', deviceAlerts:'DeviceAlerts', supportTickets:'SupportTickets', reportDaily:'ReportDaily', deletedRecords:'DeletedRecords', customerOrders:'CustomerOrders', kitchenOrders:'KitchenOrders', categories:'Categories' };
 const MILO_CATEGORY_HEADERS=['store_code','name','created_at'];
 const ACCOUNT_HEADERS = ['store_code','username','password','owner_name','store_name','vat_number','district','phone','address','subscription_end','days_left','status','notes','max_devices','max_users'];
-const PRODUCT_HEADERS = ['store_code','barcode','name','price','wholesale_price','cost_price','stock','category','unit','min_stock','description','image_url','unlimited_stock','restaurant_options_json'];
+const PRODUCT_HEADERS = ['store_code','barcode','name','price','wholesale_price','cost_price','stock','category','unit','min_stock','description','image_url','unlimited_stock','restaurant_options_json','calories'];
 const REPORT_DAILY_HEADERS = ['store_code','report_id','device_code','report_date','invoice_count','subtotal','sales_total','vat','discount','cash','card','cost','gross_profit','top_products_json','updated_at','terminal_id','terminal_name'];
 const KITCHEN_HEADERS = ['store_code','invoice_id','terminal','status','updated_at','updated_by'];
 const REPORT_HEADERS = ['store_code','invoice_id','date','cashier','customer','customer_phone','subtotal','discount','total','vat','cash','card','change','terminal','items_count','items','print_status','print_token','print_time','print_error','terminal_name','service_type','invoice_share_token'];
@@ -10,7 +10,7 @@ const SHIFT_HEADERS = ['store_code','shift_id','terminal','cashier','opened_at',
 const CONTACT_HEADERS = ['store_code','contact_id','name','phone','address','vat_number','balance','notes','updated_at'];
 const DELETED_HEADERS = ['store_code','entity_type','record_key','deleted_at'];
 const STORE_SETTING_HEADERS = ['store_code','setting_key','setting_value','updated_at'];
-const STORE_SETTING_KEYS = ['store_name','vat_number','phone','address','footer','invoice_header','restaurant_mode','customer_orders_enabled','customer_orders_token'];
+const STORE_SETTING_KEYS = ['store_name','vat_number','phone','address','footer','invoice_header','restaurant_mode','customer_orders_enabled','customer_orders_token','customer_price_enabled','customer_price_token','customer_price_primary','customer_price_background'];
 const EXTRA_SCHEMAS = {
  expenses: {headers:['store_code','record_id','date','category','description','amount','payment_method','created_by','updated_at'], id:'record_id'},
  promotions: {headers:['store_code','record_id','name','discount_type','discount_value','barcode','start_date','end_date','enabled','updated_at'], id:'record_id'},
@@ -108,7 +108,7 @@ function miloDeviceAccess_(req,storeCode,register){
  }finally{lock.releaseLock();}
 }
 
-function route_(req){const action=str_(req.action);if(action==='miloPayRelay')return miloPayRelayAction_(req);if(action==='miloFinance')return miloFinanceAction_(req);if(['publicKioskCatalog','submitKioskOrder','kioskConfig','kioskToggle','kioskRotate','kioskOrders','kioskStatus','kioskComplete','kioskGetInvoice','kioskClaimPrint','kioskPrintResult','kioskRetryPrint'].includes(action))return miloKioskAction_(action,req);if(action.startsWith('admin'))return miloAdminAction_(req);if(['publicCustomerCatalog','submitCustomerOrder','publicOrderStatus'].includes(action))return miloPublicOrderAction_(action,req);if(!['login','ping','products','categories','saveCategory','deleteCategory','reports','addInvoice','saveProducts','uploadProductImage','shifts','saveShifts','customers','saveCustomers','suppliers','saveSuppliers','claimPrint','completePrint','getStoreSettings','saveStoreSettings','expenses','saveExpenses','promotions','savePromotions','employees','saveEmployees','returns','saveReturns','purchases','savePurchases','purchaseItems','savePurchaseItems','vouchers','saveVouchers','saveDeviceEvents','submitSupportTicket','getSupportConversation','rateSupportConversation','saveReportDaily','reportDaily','capabilities','deleteEntity','deletedRecords','purgeInvoices','purgeReports','purgeProducts','customerOrders','updateCustomerOrder','completeCustomerOrder','getCustomerOrderInvoice','kitchenOrders','updateKitchenOrder','invoiceShareLink','invoicePdf'].includes(action))return fail_('bad_request','طلب غير معروف');const auth=authenticate_(req);if(!auth.ok)return auth;const storeCode=auth.account.storeCode;const deviceAccess=miloDeviceAccess_(req,storeCode,action==='login');if(!deviceAccess.ok)return deviceAccess;
+function route_(req){const action=str_(req.action);if(action==='miloPayRelay')return miloPayRelayAction_(req);if(action==='miloFinance')return miloFinanceAction_(req);if(['publicKioskCatalog','submitKioskOrder','kioskConfig','kioskToggle','kioskRotate','kioskOrders','kioskStatus','kioskComplete','kioskGetInvoice','kioskClaimPrint','kioskPrintResult','kioskRetryPrint'].includes(action))return miloKioskAction_(action,req);if(action==='publicPriceCatalog')return miloPublicPriceCatalog_(req);if(action.startsWith('admin'))return miloAdminAction_(req);if(['publicCustomerCatalog','submitCustomerOrder','publicOrderStatus'].includes(action))return miloPublicOrderAction_(action,req);if(!['login','ping','products','categories','saveCategory','deleteCategory','reports','addInvoice','saveProducts','uploadProductImage','shifts','saveShifts','customers','saveCustomers','suppliers','saveSuppliers','claimPrint','completePrint','getStoreSettings','saveStoreSettings','expenses','saveExpenses','promotions','savePromotions','employees','saveEmployees','returns','saveReturns','purchases','savePurchases','purchaseItems','savePurchaseItems','vouchers','saveVouchers','saveDeviceEvents','submitSupportTicket','getSupportConversation','rateSupportConversation','saveReportDaily','reportDaily','capabilities','deleteEntity','deletedRecords','purgeInvoices','purgeReports','purgeProducts','customerOrders','updateCustomerOrder','completeCustomerOrder','getCustomerOrderInvoice','kitchenOrders','updateKitchenOrder','invoiceShareLink','invoicePdf'].includes(action))return fail_('bad_request','طلب غير معروف');const auth=authenticate_(req);if(!auth.ok)return auth;const storeCode=auth.account.storeCode;const deviceAccess=miloDeviceAccess_(req,storeCode,action==='login');if(!deviceAccess.ok)return deviceAccess;
  if(action==='login'||action==='ping')return {ok:true,account:auth.account};
  if(action==='categories')return miloListCategories_(storeCode);
  if(action==='saveCategory')return miloSaveCategory_(storeCode,req.name);
@@ -386,7 +386,7 @@ function products_(storeCode){const out=new Map();
    wholesalePrice:num_(col_(t,v,'wholesale_price')),costPrice:num_(col_(t,v,'cost_price')),
    stock:num_(col_(t,v,'stock')),category:str_(col_(t,v,'category')),
    unit:str_(col_(t,v,'unit')),minStock:num_(col_(t,v,'min_stock')),
-   description:str_(col_(t,v,'description')),imageUrl:str_(col_(t,v,'image_url')),
+   description:str_(col_(t,v,'description')),imageUrl:str_(col_(t,v,'image_url')),calories:num_(col_(t,v,'calories')),
    unlimitedStock:['1','true','yes','نعم'].includes(str_(col_(t,v,'unlimited_stock')).toLowerCase()),
    restaurantOptionsJson:str_(col_(t,v,'restaurant_options_json'))});
  }
@@ -408,7 +408,9 @@ function saveProducts_(storeCode, incoming){
   if(!barcode||barcode.length>120||!name||name.length>500||seen.has(barcode)||keys.some(k=>!Number.isFinite(Number(item[k]))||Number(item[k])<0))
    return fail_('invalid_product','بيانات منتج غير صالحة أو باركود مكرر');
   seen.add(barcode);
-  validated.push({store_code:storeCode,barcode,name,price:num_(item.price),wholesale_price:num_(item.wholesalePrice),cost_price:num_(item.costPrice),stock:num_(item.stock),category:str_(item.category),unit:str_(item.unit)||'حبة',min_stock:num_(item.minStock),description:str_(item.description),image_url:/^https:\/\//i.test(str_(item.imageUrl))?str_(item.imageUrl).slice(0,2000):'',unlimited_stock:item.unlimitedStock===true?1:(item.unlimitedStock===false?0:undefined),restaurant_options_json:str_(item.restaurantOptionsJson).slice(0,18000)});
+  const calories=item.calories===''||item.calories==null?0:Number(item.calories);
+  if(!Number.isFinite(calories)||calories<0||calories>100000)return fail_('invalid_product','قيمة السعرات الحرارية غير صحيحة');
+  validated.push({store_code:storeCode,barcode,name,price:num_(item.price),wholesale_price:num_(item.wholesalePrice),cost_price:num_(item.costPrice),stock:num_(item.stock),category:str_(item.category),unit:str_(item.unit)||'حبة',min_stock:num_(item.minStock),description:str_(item.description),image_url:/^https:\/\//i.test(str_(item.imageUrl))?str_(item.imageUrl).slice(0,2000):'',unlimited_stock:item.unlimitedStock===true?1:(item.unlimitedStock===false?0:undefined),restaurant_options_json:str_(item.restaurantOptionsJson).slice(0,18000),calories});
  }
  const lock=LockService.getScriptLock();lock.waitLock(30000);
  try{
@@ -1030,6 +1032,13 @@ function enableRestaurantProductOptions(){
  Logger.log('الخلايا المستخدمة فعليًا في شبكة الأوراق: '+miloAllocatedCellCount_(ss).toLocaleString());
 }
 
+// Add the optional customer-facing calorie field without changing existing product rows.
+function enableProductCalories(){
+ const ss=book_();
+ ensureSheet_(ss,SHEETS.products,PRODUCT_HEADERS);
+ Logger.log('تم تجهيز عمود السعرات الحرارية للمنتجات دون حذف أو إعادة ترتيب أي بيانات.');
+}
+
 
 // MILO maintenance: destructive actions require signed-in account and exact typed confirmation.
 // WARNING: without a separate admin PIN, any user with valid store login can perform deletion.
@@ -1068,6 +1077,14 @@ function miloPurgeStoreData_(action,account,req){
 const MILO_CUSTOMER_ORDER_HEADERS=['store_code','order_id','created_at','customer_name','customer_phone','fulfillment','address','notes','items_json','total','status','updated_at','requested_time','invoice_id','payment_method','completed_at'];
 const MILO_CUSTOMER_STATUSES=['جديد','قيد التجهيز','جاهز للاستلام','في الطريق','مكتمل','ملغي'];
 function miloOrdersSheet_(){return ensureSheet_(book_(),SHEETS.customerOrders,MILO_CUSTOMER_ORDER_HEADERS);}
+function miloPublicPriceCatalog_(req){
+ const store=str_(req.storeCode),key=str_(req.key);if(!store||!key||!/^[a-f0-9]{48}$/.test(key))return fail_('not_available','المتجر غير متاح');
+ const acct=table_(SHEETS.accounts),active=acct.values.slice(1).some(row=>str_(col_(acct,row,'store_code'))===store&&ACTIVE_VALUES.includes(str_(col_(acct,row,'status')).toLowerCase())&&daysLeft_(col_(acct,row,'subscription_end'))>=0);
+ if(!active)return fail_('not_available','المتجر غير متاح');
+ const settings=getStoreSettings_(store);if(settings.customer_price_enabled!=='1'||settings.customer_price_token!==key)return fail_('not_available','موقع الأسعار غير مفعّل');
+ const color=v=>/^#[0-9a-f]{6}$/i.test(str_(v))?str_(v):'';
+ return {ok:true,storeName:settings.store_name||'المتجر',primaryColor:color(settings.customer_price_primary)||'#202124',backgroundColor:color(settings.customer_price_background)||'#f7f8fa',products:products_(store).map(p=>({barcode:p.barcode,name:p.name,price:p.price,category:p.category,description:p.description,imageUrl:p.imageUrl,calories:p.calories}))};
+}
 function miloOrderPublicStore_(req){
  const store=str_(req.storeCode),key=str_(req.key);
  if(!store||!key||!/^[a-f0-9]{48}$/.test(key))return null;
@@ -1081,7 +1098,7 @@ function miloPublicOrderAction_(action,req){
  const account=miloOrderPublicStore_(req);
  if(!account)return fail_('not_available','المتجر غير متاح لاستقبال الطلبات');
  const store=account.store;
- if(action==='publicCustomerCatalog')return {ok:true,storeName:account.settings.store_name||'متجر ميلو',products:products_(store).filter(p=>p.unlimitedStock||p.stock>0).map(p=>({barcode:p.barcode,name:p.name,price:p.price,category:p.category,description:p.description,imageUrl:p.imageUrl,stock:p.stock,unlimitedStock:p.unlimitedStock}))};
+ if(action==='publicCustomerCatalog')return {ok:true,storeName:account.settings.store_name||'متجر ميلو',products:products_(store).filter(p=>p.unlimitedStock||p.stock>0).map(p=>({barcode:p.barcode,name:p.name,price:p.price,category:p.category,description:p.description,imageUrl:p.imageUrl,stock:p.stock,unlimitedStock:p.unlimitedStock,calories:p.calories}))};
  if(action==='publicOrderStatus'){
   const id=str_(req.orderId),phone=str_(req.customerPhone);if(!id||!phone)return fail_('bad_request','بيانات الطلب ناقصة');
   const t=table_(SHEETS.customerOrders);
